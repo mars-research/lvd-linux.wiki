@@ -1,14 +1,14 @@
 # Prerequisites
 
-***
 
 Make sure you have all the required tools installed. You can install them all with `apt-get install build-essential 
 nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need to `apt-get install linux-headers-$(uname -r)`
 
 
 #cloning the LCDs kernel
-    - `git clone --recursive git@gitlab.flux.utah.edu:xcap/xcap-capability-linux.git` into a directory (I'll call it xcap)
-    - If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
+You can get all the source by `git clone --recursive git@gitlab.flux.utah.edu:xcap/xcap-capability-linux.git`.
+
+If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
         ```
         git clone --recursive https://gitlab.flux.utah.edu/xcap/xcap-capability-linux.git xcap
         cd xcap/lcd-domains
@@ -25,7 +25,7 @@ nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need t
         cd ..
         git clone
         ```
-    - That should pull in everything
+        That should pull in everything
 2. configure the kernel
     - cd back into xcap
     - call `make menuconfig`
