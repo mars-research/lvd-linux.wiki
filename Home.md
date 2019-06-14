@@ -1,8 +1,12 @@
- 
-#Make sure you have all the required tools installed. You can install them all with `apt-get install build-essential 
-nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need to `apt-get install linux-headers-$(uname -r)`#
+# Prerequisites
 
-1. clone LCDs kernel
+***
+
+Make sure you have all the required tools installed. You can install them all with `apt-get install build-essential 
+nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need to `apt-get install linux-headers-$(uname -r)`
+
+
+#cloning the LCDs kernel
     - `git clone --recursive git@gitlab.flux.utah.edu:xcap/xcap-capability-linux.git` into a directory (I'll call it xcap)
     - If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
         ```
@@ -67,4 +71,4 @@ nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need t
     - Call make driver_quick
     - Call make quick
 6. Run the lcd code
-    -  go back to your lcd folder and just run `scripts/insmk` followed by the `scripts/loadex MOD`, where MOD is the module you want to install.2
+    -  go back to your lcd folder and just run `scripts/insmk` followed by the `scripts/loadex MOD`, where MOD is the module you want to install.
