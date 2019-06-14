@@ -1,7 +1,7 @@
 0. Make sure you have all the required tools installed
     - you need: build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk
-    - you should be able to just call `apt-get install build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`
-    - you may also need to `apt-get install linux-headers-$(uname -r)` 
+    - you should be able to just call `(sudo) apt-get install build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`
+    - you may also need to `(sudo) apt-get install linux-headers-$(uname -r)` 
 1. clone LCDs kernel
     - `git clone --recursive git@gitlab.flux.utah.edu:xcap/xcap-capability-linux.git` into a directory (I'll call it xcap)
     - If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
@@ -31,15 +31,15 @@
         - Stack Protectors (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
         - Tracers (main menu-->Kernel Hacking-->Tracers)
         - (not sure if these need to be turned off, but I did cuz the instructions did)
-        - If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd" or something. That will suffix it onto your build files
+        - If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd". That will suffix it onto your build files
     
 3. Build and install the kernel
     - It should be as simple as `make && make modules-install && make install`
         - you should probably use "make -j#" instead, where # is the # of threads your machines has
             - you can do this trivially by calling `alias make='make -j16'` from bash
     - change the default boot option in grub
-        - Use vim to look at /boot/grub/grub.cfg . Find the submenu with something like "Advanced options for Ubuntu", and find the menuentry under it that matches with your kernel build
-        - Use vim to go to /etc/default/grub and change `GRUB_DEFAULT` to "menu>submenu". It should look something like "Advanced options for Ubuntu>Ubuntu, with Linux 4.8.4".
+        - Use vim to look at /boot/grub/grub.cfg . Find the submenu with like "Advanced options for Ubuntu", and find the menuentry under it that matches with your kernel build
+        - Use (sudo) vim to go to /etc/default/grub and change `GRUB_DEFAULT` to "menu>submenu". It should look like "Advanced options for Ubuntu>Ubuntu, with Linux 4.8.4".
     - reboot
 4. Build the LCDs
     - cd back into where you installed the kernel
@@ -49,11 +49,11 @@
         aclocal -I m4 && automake --add-missing --copy && autoconf
         ./configure --prefix=/ --program-prefix=lcd-
         make
-        make install
+        (sudo) make install
         ```
-    - If it complains about md5 or man 5/8 or something, go into lcd-domains/modules_init_tools/build/Makefile and 
+    - If it complains about md5 or man 5/8, go into lcd-domains/modules_init_tools/build/Makefile and 
     comment out the lines about Man5 and 8 (should be around line 420)
-    - cd back into the LCD folder and just call `make`
+    - cd back into the LCD folder and just call `(sudo) make`
 5. Build bareflank
     - Create a directory for building Bareflank (I'll call it dir, it doesn't have to be related to the lcd folder)
     - cd into dir
