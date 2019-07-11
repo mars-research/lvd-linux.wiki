@@ -7,11 +7,11 @@ nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need t
 
 # Cloning the LCDs kernel
 
-You can get all the source by `git clone --recursive git@gitlab.flux.utah.edu:xcap/xcap-capability-linux.git`.
+You can get all the source by `git clone --recursive https://github.com/mars-research/xcap-capability-linux`.
 
 If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
 ```
-git clone --recursive https://gitlab.flux.utah.edu/xcap/xcap-capability-linux.git xcap
+git clone --recursive https://github.com/mars-research/xcap-capability-linux xcap
 cd xcap/lcd-domains
 git clone https://gitlab.flux.utah.edu/xcap/libcap libcap
 cd libcap
