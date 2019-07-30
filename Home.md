@@ -33,7 +33,7 @@ That should pull in everything.
 From the folder you cloned, call `make menuconfig`.
 From there, turn the following on:
 - private data pools (Processor type and features-->Private data pool to use with LCDs).
-- CONFIG_LCD_TRACE_BUFFER
+- CONFIG_LCD_TRACE_BUFFER (main menu-->Kernel Hacking)
 Make sure you turn the following things off:
 - Stack Protectors (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
 - Tracers (main menu-->Kernel Hacking-->Tracers)
