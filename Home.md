@@ -89,7 +89,7 @@ After it's compiled, Bareflank is ready to use.
 - Run `make quick` to bring up the VMM. 
   - Once it's up, you can use `make ack` to ping it and see if it's up.
 
-Here is what the will look like:
+Here is what that might look like:
 ```
 mkdir build
 mkdir cache
@@ -99,7 +99,7 @@ cd build && cmake ../blank
 make
 make driver-quick
 make quick
-mack ack
+make ack
 ```
 # Run the LCD code
 
