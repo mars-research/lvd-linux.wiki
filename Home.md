@@ -1,45 +1,57 @@
 # Prerequisites
 
 
-Make sure you have all the required tools installed. You can install them all with `apt-get install build-essential 
-nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`. You may also need to `apt-get install linux-headers-$(uname -r)`
+Make sure you have all the required tools installed. You can install them all with:
+```
+apt-get install build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`
+```
+You may also need to `apt-get install linux-headers-$(uname -r)`
 
 
-# Cloning the LCDs kernel
+# Cloning LCDs Kernel
+You can get all the source by 
+```
+git clone --recursive https://github.com/mars-research/xcap-capability-linux
+```
+If that works, you can skip to [Configuring the kernel](#Configuring-the-kernel)
 
-You can get all the source by `git clone --recursive https://github.com/mars-research/xcap-capability-linux`.
+However, if you encounter 
+```
+fatal: clone of 'git@gitlab.flux.utah.edu:xcap/xcap-async-module git
+```
+then you're gonna have to open the repo up by hand and look at the commit hashes:
 
-If you run into issues with logging in to gitlab, you're gonna have to open the repo up by hand and look at the commit IDs:
 ```
 git clone --recursive https://github.com/mars-research/xcap-capability-linux xcap
 cd xcap/lcd-domains
 git clone https://gitlab.flux.utah.edu/xcap/libcap libcap
 cd libcap
-git checkout (hash of libcap)
+git checkout $(git log -1 --format="%H")
 cd ..
 git clone https://gitlab.flux.utah.edu/xcap/xcap-async-module libasync
 cd libasync
-git checkout (hash of libasync)
+git checkout $(git log -1 --format="%H")
 git clone https://gitlab.flux.utah.edu/ramstore/fast-ipc-module fast-ipc-module
 cd fast-ipc-module
-git checkout (hash of libfipc)
-cd ..
-git clone
+git checkout $(git log -1 --format="%H")m
 ```
-That should pull in everything.
 
 # Configuring the kernel
+Go to the project root and run `make menuconfig`. 
 
-From the folder you cloned, call `make menuconfig`.
 From there, turn the following on:
-- private data pools (Processor type and features-->Private data pool to use with LCDs).
-- CONFIG_LCD_TRACE_BUFFER (main menu-->Kernel Hacking)
+
+- **Private data pools** (Processor type and features-->Private data pool to use with LCDs).
+- **CONFIG_LCD_TRACE_BUFFER** (main menu-->Kernel Hacking-->Trace ring buffer for LCD debugging
+)
 
 Make sure you turn the following things off:
-- Stack Protectors (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
-- Tracers (main menu-->Kernel Hacking-->Tracers)
 
-If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd". That will suffix it onto your build files
+- **Stack Protectors** (menu-->General Setup-->Stack Protector buffer overflow detection (set to "none"))
+- **Tracers** (main menu-->Kernel Hacking-->Tracers)
+
+If you want to be clear on versions, go to menu-->General Setup-->local versions and give your kernel a name like "lvd". That will suffix it onto your build files.
+
     
 # Building and installing the kernel
 
@@ -66,8 +78,29 @@ Then, it's as simple as going to the lcd-domains folder and calling `make`.
 
 # Building bareflank
 
-Create a directory for building Bareflank (I'll call it dir, it doesn't have to be related to the lcd folder). In there, make 2 directories, `build` and `cache`. Then clone Bareflank from https://github.com/mars-research/bflank into a directory (I'll call it bflank). Copy the config.cmake file from the repo to dir. Then, from the build folder, call `cmake ../bflank`. This should pull dependencies into dir/cache and put build files into dir/build. After it's finished, use `make` to compile it all. After it's compiled, Bareflank is ready to use. Call `make driver-quick` to install the driver, `make quick` to bring up the VMM. Once it's up, you can use `make ack` to ping it and see if it's up.
+1. Create a directory for building Bareflank (I'll call it dir, it doesn't have to be related to the lcd folder). 
+3. In there, make 2 directories, build and cache. Then clone Bareflank from https://github.com/mars-research/bflank into a directory (I'll call it bflank). 
+4. Copy the config.cmake file from the repo to dir. Then, from the build folder, call `cmake ../bflank` 
+   - This should pull dependencies into dir/cache and put build files into dir/build. 
+5. After it's finished, use `make` to compile it all. 
 
+After it's compiled, Bareflank is ready to use. 
+- Run `make driver-quick` to install the driver, 
+- Run `make quick` to bring up the VMM. 
+  - Once it's up, you can use `make ack` to ping it and see if it's up.
+
+Here is what the will look like:
+```
+mkdir build
+mkdir cache
+git clone https://github.com/mars-research/bflank blfank
+cp bflank/config.cmake .
+cd build && cmake ../blank
+make
+make driver-quick
+make quick
+mack ack
+```
 # Run the LCD code
 
 Go back to your lcd folder and just run `scripts/insmk` followed by the `scripts/loadex MOD`, where MOD is the module you want to install.
