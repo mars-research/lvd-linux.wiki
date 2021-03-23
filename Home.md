@@ -3,7 +3,7 @@
 
 Make sure you have all the required tools installed. You can install them all with:
 ```
-apt-get install build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk`
+sudo apt-get install build-essential nasm clang cmake libelf-dev ncurses-dev docbook-utils gawk
 ```
 You may also need to `apt-get install linux-headers-$(uname -r)`
 
