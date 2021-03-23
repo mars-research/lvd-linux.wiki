@@ -65,7 +65,7 @@ If you plan on rebooting often, it's worth changing the grub defaults instead of
 
 Go  back to where you cloned the kernel and run the following: 
 ```
-cd lcd-domains/modules_init_tools
+cd lcd-domains/module_init_tools
 aclocal -I m4 && automake --add-missing --copy && autoconf
 ./configure --prefix=/ --program-prefix=lcd-
 make
